@@ -100,6 +100,9 @@ jobs:
                   args: --coverage-filter src tests
               env:
                   XDEBUG_MODE: coverage
+                  # Read-only token for the public GitHub API integration tests;
+                  # lifts the shared runner's unauthenticated rate limit.
+                  GITHUB_PUBLIC_API_TOKEN: ${{ github.token }}
 
             # Codacy, Codecov and SonarCloud need workspace paths rewritten.
             # We keep the originals intact for Qlty / DeepSource.
